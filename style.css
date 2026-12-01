@@ -1,0 +1,832 @@
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(135deg, #101c20, #243b39, #0d171a);
+    color: #f5eee0;
+    font-family: Georgia, serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(18px, 3vw, 28px);
+    color: #e8c785;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.7;
+    max-width: 850px;
+    color: #e2ddd2;
+}
+
+/* The visual game environment */
+#scene {
+    position: relative;
+    width: 700px;
+    max-width: 95%;
+    height: 320px;
+    border: 3px solid #e8c785;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 20px 0;
+
+    background-color: #2a4a46;
+    background-size: cover;
+    background-position: center;
+
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+
+background-image: url("village.png");
+background-size: cover;
+background-position: center;
+
+}
+
+/* Displays the player's current location */
+#location-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+/* The playable character */
+#character {
+    position: absolute;
+    left: 27%;
+    top: 95%;
+    width: 90px;
+
+    transform: translateY(-100%);
+
+    transition: left 4s ease-in-out,
+                top 4s ease-in-out;
+
+    z-index: 2;
+}
+
+#character img {
+    display: block;
+    width: 110%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+
+/* Player choices */
+#choices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 420px;
+}
+
+button {
+    padding: 16px 24px;
+    background: transparent;
+    color: #e8c785;
+    border: 2px solid #e8c785;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #e8c785;
+    color: #142526;
+    box-shadow: 0 0 25px rgba(232, 199, 133, 0.4);
+    transform: translateY(-3px);
+}
+
+
+/* Walking animation */
+
+/* Animate character while walking */
+
+/* Hide standing character when walking uphill */
+#character.uphill img {
+    opacity: 0;
+}
+
+/* Show animated walking character */
+#character.uphill::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 80px;
+    height: 160px;
+
+    background-image: url("walking-sprites.png");
+    background-repeat: no-repeat;
+    background-size: 480px 160px;
+
+    image-rendering: pixelated;
+
+    animation: uphillSteps 0.72s steps(6) infinite;
+}
+
+/* Six frames of walking */
+@keyframes uphillSteps {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -480px 0;
+    }
+}
+
+
+/* Historical Context Box */
+#history-box {
+    width: 900px;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: #142d24;
+    border: 2px solid #c9a84c;
+    border-radius: 10px;
+
+    color: #f5f0df;
+    text-align: left;
+}
+
+#history-box h3 {
+    color: #e0bd65;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+#history-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+#history-source {
+    display: block;
+    color: #c9b77e;
+    font-size: 13px;
+    font-style: italic;
+}
+
+
+/* Collapsible bibliography */
+
+#sources-section summary {
+    color: #e0bd65;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+#sources-section summary:hover {
+    color: #ffe19a;
+}
+
+#sources-section[open] summary {
+    margin-bottom: 20px;
+}
+
+/* How to Play Section */
+
+#how-to-play {
+    width: 900px;
+    max-width: 95%;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 25px;
+
+    background-color: #142d24;
+    border: 2px solid #c9a84c;
+    border-radius: 10px;
+
+    color: #f5f0df;
+    text-align: left;
+}
+
+#how-to-play h2 {
+    color: #e0bd65;
+    margin-top: 0;
+}
+
+#how-to-play p,
+#how-to-play li {
+    line-height: 1.7;
+}
+
+#how-to-play li {
+    margin-bottom: 8px;
+}
+
+.how-to-play-note {
+    border-top: 1px solid #c9a84c;
+    padding-top: 15px;
+    font-style: italic;
+    color: #d3c7a7;
+}
+
+/* Collapsible How to Play */
+
+#how-to-play summary {
+    color: #e0bd65;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+#how-to-play summary:hover {
+    color: #ffe19a;
+}
+
+#how-to-play[open] summary {
+    margin-bottom: 20px;
+}
+
+
+/* Matching dropdown styles */
+
+#how-to-play,
+#sources-section {
+    width: 900px;
+    max-width: 95%;
+    box-sizing: border-box;
+    margin: 20px auto;
+    padding: 20px 25px;
+    text-align: left;
+}
+
+/* Align both dropdown headings to the left */
+#how-to-play summary,
+#sources-section summary {
+    display: list-item;
+    text-align: left;
+    color: #e0bd65;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+/* Matching hover effect */
+#how-to-play summary:hover,
+#sources-section summary:hover {
+    color: #ffe19a;
+}
+
+/* Military checkpoint guard */
+
+#guard {
+    display: none;
+    position: absolute;
+
+    left: 18%;
+    top: 94%;
+
+    width: 80px;
+    aspect-ratio: 1 / 2;
+
+    transform: translateY(-100%);
+    z-index: 2;
+}
+
+#guard img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    transform: scaleX(-1);
+}
+
+/* Face left when walking into Camp Pendleton */
+#character.face-left img,
+#character.face-left::after {
+    transform: scaleX(-1);
+}
+
+/* Evacuation brochure popup */
+
+#brochure-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+#brochure-popup.hidden {
+    display: none;
+}
+
+.brochure {
+    width: 420px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #eee0b7;
+    color: #29251c;
+    padding: 30px;
+    border: 5px double #695638;
+    border-radius: 4px;
+    text-align: left;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+}
+
+.brochure h2,
+.brochure h3 {
+    color: #49391f;
+}
+
+.brochure-date,
+.brochure-note {
+    font-size: 13px;
+    font-style: italic;
+}
+
+.brochure button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+/* Fix brochure text visibility */
+
+#brochure-popup .brochure {
+    background-color: #eee0b7;
+    color: #1a1a1a;
+}
+
+#brochure-popup .brochure h2,
+#brochure-popup .brochure h3 {
+    color: #29251c;
+}
+
+#brochure-popup .brochure p {
+    color: #1a1a1a;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#brochure-popup .brochure-date,
+#brochure-popup .brochure-note {
+    color: #51452f;
+}
+
+/* Camp Pendleton humanitarian workers */
+
+.aid-worker {
+    display: none;
+    position: absolute;
+    width: 95px;
+    transform: translateY(-100%);
+    z-index: 2;
+}
+
+.aid-worker img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* Adjust these coordinates to place workers near tents */
+
+#worker1 {
+    left: 31%;
+    top: 90%;
+}
+
+#worker2 {
+    left: 38%;
+    top: 90%;
+}
+
+#worker3 {
+    left: 48%;
+    top: 92%;
+}
+
+
+/* Main side-by-side gameplay layout */
+
+#game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+    gap: 20px;
+    width: 1200px;
+    max-width: 96%;
+    margin: 20px auto;
+    align-items: stretch;
+}
+
+#game-layout #scene {
+    width: 100%;
+    max-width: none;
+    height: 350px;
+    margin: 0;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+#decision-panel {
+    background: #142d24;
+    border: 2px solid #c9a84c;
+    border-radius: 10px;
+    padding: 20px;
+    color: #f5f0df;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+#decision-panel h2 {
+    color: #e0bd65;
+    font-size: 22px;
+    margin: 0 0 15px;
+}
+
+#story-description {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #f5f0df;
+}
+
+#decision-panel #choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#decision-panel #choices button {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 14px;
+}
+
+#history-box {
+    width: 1200px;
+    max-width: 96%;
+    box-sizing: border-box;
+    margin: 10px auto;
+}
+
+/* Responsive layout */
+
+@media (max-width: 750px) {
+    #game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #game-layout #scene {
+        height: 320px;
+    }
+}
+
+
+/* Compact How to Play dropdown - top left */
+
+#how-to-play {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    width: 145px;
+    max-width: calc(100% - 30px);
+    margin: 0;
+    padding: 8px 12px;
+
+    background-color: #142d24;
+    border: 1px solid #c9a84c;
+    border-radius: 6px;
+
+    z-index: 100;
+    text-align: left;
+}
+
+/* Smaller dropdown heading */
+#how-to-play summary {
+    font-size: 13px;
+    font-weight: bold;
+    color: #e0bd65;
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+/* Expand when clicked */
+#how-to-play[open] {
+    width: 320px;
+    max-width: calc(100% - 30px);
+    padding: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Text inside the expanded dropdown */
+#how-to-play p,
+#how-to-play li {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Guard walking sprite */
+
+/* Guard walking sprite */
+#guard .guard-sprite {
+    width: 100%;
+    height: 100%;
+
+    background-image: url("guard-walking.png");
+    background-repeat: no-repeat;
+    background-size: 600% 100%;
+    background-position: 0% 0%;
+
+    image-rendering: pixelated;
+}
+
+/* Animate while walking */
+#guard.uphill .guard-sprite {
+    animation: guardWalking 0.7s steps(6) infinite;
+}
+
+@keyframes guardWalking {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 120% 0%;
+    }
+}
+
+/* High-resolution standing guard */
+#guard:not(.uphill) .guard-sprite {
+    animation: none;
+
+    background-image: url("guard.png");
+    background-size: auto 85%;
+    background-position: center 90%;
+    background-repeat: no-repeat;
+}
+
+
+/* Family in the opening village scene */
+
+#family {
+    position: absolute;
+
+    left: 1%;
+    top: 98%;
+
+    width: 240px;
+
+    transform: translateY(-100%);
+    z-index: 2;
+}
+
+#family img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    transform: translateY(-17px);
+}
+/* Family waving sprite */
+
+/* Family waving sprite */
+#family-waving {
+    display: none;
+    position: absolute;
+
+    width: 70%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+
+    left: 50%;
+    bottom: -5%;
+transform: translateX(-50%);
+
+    background-image: url("family-waving.png");
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    background-position: 0% 0%;
+
+    image-rendering: pixelated;
+}
+
+/* Hide original family while waving */
+#family.waving img {
+    visibility: hidden;
+}
+
+/* Activate waving animation */
+#family.waving #family-waving {
+    display: block;
+    animation: familyWave 1.2s steps(4) infinite;
+}
+
+/* Four horizontal animation frames */
+@keyframes familyWave {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 133.333% 0%;
+    }
+}
+
+
+/* Family walking sprite */
+
+#family-walking {
+    display: none;
+    position: absolute;
+
+    width: 75%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+
+    left: 50%;
+    bottom: -25px;
+    transform: translateX(-50%);
+
+    background-image: url("family-walking.png");
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    background-position: 0% 0%;
+
+    image-rendering: pixelated;
+}
+
+/* Hide standing family while walking */
+#family.walking img {
+    visibility: hidden;
+}
+
+
+/* Hide waving sprite while walking */
+#family.walking #family-waving {
+    display: none;
+}
+
+/* Show walking sprite */
+#family.walking #family-walking {
+    display: block;
+    animation: familyWalk 1s steps(4) infinite;
+}
+
+/* Four walking frames */
+@keyframes familyWalk {
+    from {
+        background-position: 0% 0%;
+    }
+
+    to {
+        background-position: 133.333% 0%;
+    }
+}
+
+/* Vietnamese refugees in Guam */
+
+.guam-refugee {
+    display: none;
+    position: absolute;
+
+    width: 110px;
+
+    transform: translateY(-100%);
+    z-index: 3;
+}
+
+.guam-refugee img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* Young Vietnamese woman */
+#guam-woman {
+    left: 28%;
+    top: 95%;
+}
+
+/* Older Vietnamese man */
+#guam-man {
+    left: 38%;
+    top: 95%;
+}
+
+#america-people {
+    display: none;
+    position: absolute;
+
+    left: 18%;
+    top: 95%;
+
+    width: 140px;
+    transform: translateY(-100%);
+
+    z-index: 2;
+}
+
+#america-people img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* End game credits screen */
+
+#credits-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: #10251f;
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+
+    padding: 50px 20px;
+    box-sizing: border-box;
+}
+
+.credits-content {
+    width: 100%;
+    max-width: 650px;
+
+    text-align: center;
+    color: #f5e9d0;
+}
+
+.credits-content h2 {
+    color: #e8c785;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.credits-content h3 {
+    color: #e8c785;
+    margin-top: 35px;
+    font-size: 24px;
+}
+
+.credits-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.credits-note {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+#credits-play-again {
+    margin-top: 35px;
+    padding: 15px 40px;
+
+    background: transparent;
+    border: 2px solid #e8c785;
+    border-radius: 10px;
+
+    color: #e8c785;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#credits-play-again:hover {
+    background: #e8c785;
+    color: #10251f;
+}

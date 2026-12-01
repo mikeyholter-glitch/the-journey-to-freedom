@@ -1,0 +1,271 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journey to Freedom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>The Journey to Freedom</h1>
+
+    <!-- Game introduction -->
+    <p id="description">
+        An interactive experience exploring Vietnamese migration
+        during and after the Vietnam War.
+    </p>
+
+    <!-- How to Play -->
+    <details id="how-to-play">
+        <summary>How to Play</summary>
+
+        <p>
+            Experience a fictional Vietnamese family's journey
+            through war, displacement, and resettlement.
+        </p>
+
+        <ol>
+            <li>Click Start Game to begin in Vietnam in 1968.</li>
+            <li>Read the story and choose how to respond.</li>
+            <li>Watch your character travel between locations.</li>
+            <li>Read the Historical Context box to learn about real events and research.</li>
+            <li>Explore different paths and endings by playing again.</li>
+        </ol>
+
+        <p class="how-to-play-note">
+            Your choices shape the story, but historical circumstances
+            often limited the options available to real families.
+            There is no single correct path.
+        </p>
+    </details>
+
+    <!-- Main gameplay layout -->
+    <div id="game-layout">
+
+        <!-- LEFT: Animated game scene -->
+        <div id="scene">
+
+            <div id="location-label">Starting Location</div>
+
+            <div id="character">
+                <img src="character.png" alt="Playable character">
+            </div>
+          <div id="family">
+    <img src="family.png" alt="Vietnamese family">
+
+    <div id="family-waving"></div>
+    <div id="family-walking"></div>
+</div>
+            <div id="guard">
+    <div class="guard-sprite"></div>
+</div>
+
+<!-- Vietnamese refugees at Guam -->
+
+<div id="guam-woman" class="guam-refugee">
+    <img src="guam-woman.png" alt="Young Vietnamese refugee">
+</div>
+
+<div id="guam-man" class="guam-refugee">
+    <img src="guam-man.png" alt="Elderly Vietnamese refugee">
+</div>
+
+
+            <!-- Camp Pendleton humanitarian workers -->
+            <div id="worker1" class="aid-worker">
+                <img src="worker1.png" alt="Humanitarian worker with clipboard">
+            </div>
+
+            <div id="worker2" class="aid-worker">
+                <img src="worker2.png" alt="Humanitarian aid worker">
+            </div>
+
+            <div id="worker3" class="aid-worker">
+                <img src="worker3.png" alt="Humanitarian worker with documents">
+            </div>
+
+            <div id="america-people">
+    <img src="america-people.png" alt="Vietnamese American men">
+</div>
+
+        </div>
+
+        <!-- RIGHT: Story and decisions -->
+        <div id="decision-panel">
+
+            <h2>Your Journey</h2>
+
+            <p id="story-description">
+                Read the story and choose what happens next.
+            </p>
+
+            <div id="choices">
+                <button id="startButton">Start Game</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Historical Context below gameplay -->
+    <div id="history-box">
+        <h3>Historical Context</h3>
+
+        <p id="history-text">
+            Historical information will appear here as you play.
+        </p>
+
+        <small id="history-source"></small>
+    </div>
+
+    <!-- Evacuation brochure popup -->
+    <div id="brochure-popup" class="hidden">
+        <div class="brochure">
+
+            <h2>Evacuation Information</h2>
+            <p class="brochure-date">Saigon, April 1975</p>
+
+            <hr>
+
+            <h3>Important Information</h3>
+
+            <p>
+                Evacuation transportation is limited.
+                Access to departure points does not guarantee passage.
+            </p>
+
+            <p>
+                Those evacuated may be transported to temporary
+                processing facilities before possible resettlement.
+            </p>
+
+            <p>
+                Families may experience separation, uncertainty, and delays.
+            </p>
+
+            <p class="brochure-note">
+                Fictional educational document inspired by
+                historical evacuation efforts.
+            </p>
+
+            <button id="close-brochure">Close Brochure</button>
+
+        </div>
+    </div>
+
+    <!-- Academic Sources -->
+    <details id="sources-section">
+
+        <summary>Historical Sources & Credits</summary>
+
+        <p>
+            The Journey to Freedom is an educational game
+            exploring Vietnamese migration, displacement,
+            and refugee resettlement. The characters and
+            individual choices are fictional.
+        </p>
+
+        <h3>Academic Sources</h3>
+
+        <ul>
+            <li>
+                Keith, Charles. "The First Vietnamese in America."
+                <em>Sojourn</em>, vol. 34, no. 1,
+                2019, pp. 48–75.
+            </li>
+
+            <li>
+                Young, Yvette, Kim Korinek, and Nguyen Huu Minh.
+                "A Life Course Perspective on the Wartime
+                Migrations of Northern Vietnamese War Survivors."
+                <em>Asian Population Studies</em>,
+                vol. 17, no. 3, 2021, pp. 308–331.
+            </li>
+
+            <li>
+                Stur, Heather Marie.
+                "'Hiding Behind the Humanitarian Label':
+                Refugees, Repatriates, and the Rebuilding
+                of America's Benevolent Image After the Vietnam War."
+                <em>Diplomatic History</em>,
+                vol. 39, no. 2, 2015, pp. 223–244.
+            </li>
+        </ul>
+
+        <p class="disclaimer">
+            This game illustrates selected historical experiences.
+            Player decisions do not represent guaranteed outcomes.
+        </p>
+
+    </details>
+
+
+<!-- End Game Credits -->
+<div id="credits-screen" class="hidden">
+
+    <div class="credits-content">
+
+        <h2>THE JOURNEY TO FREEDOM</h2>
+
+        <h3>The End</h3>
+
+        <p>
+            Every journey tells a different story.
+            The experiences of Vietnamese refugees
+            continue to shape communities today.
+        </p>
+
+        <h3>Created By</h3>
+        <p>Michael Holter</p>
+
+        <h3>Asian American Studies Final Project</h3>
+        <p>
+            An interactive experience exploring
+            Vietnamese migration during and
+            after the Vietnam War.
+        </p>
+
+        <h3>Historical Sources</h3>
+
+        <p>
+            Charles Keith (2019)<br>
+            The First Vietnamese in America
+        </p>
+
+        <p>
+            Young, Korinek, and Nguyen (2021)<br>
+            A Life Course Perspective on the
+            Wartime Migrations of Northern
+            Vietnamese War Survivors
+        </p>
+
+        <p>
+            Heather Marie Stur (2015)<br>
+            Hiding Behind the Humanitarian Label
+        </p>
+
+        <p class="credits-note">
+            This game is an educational work.
+            Characters and individual decisions
+            are fictional and inspired by
+            historical experiences.
+        </p>
+
+        <button id="credits-play-again">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
